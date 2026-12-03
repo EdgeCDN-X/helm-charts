@@ -2388,6 +2388,16 @@ entries:
     version: 0.55.0
   healthchecker:
   - apiVersion: v2
+    appVersion: v0.6.1
+    created: "2026-12-03T13:45:48.402243858Z"
+    description: A Helm chart for Kubernetes
+    digest: e7e8eeab474e4d0b777620d718a13094610501836a9349f2965f50f8726fa155
+    name: healthchecker
+    type: application
+    urls:
+    - https://github.com/EdgeCDN-X/helm-charts/releases/download/healthchecker-0.3.7/healthchecker-0.3.7.tgz
+    version: 0.3.7
+  - apiVersion: v2
     appVersion: v0.6.0
     created: "2026-11-20T10:28:26.925842356Z"
     description: A Helm chart for Kubernetes
@@ -2980,4 +2990,4 @@ entries:
     urls:
     - https://github.com/EdgeCDN-X/helm-charts/releases/download/tls-cert-thrower-0.1.0/tls-cert-thrower-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-03T11:47:27.491219721Z"
+generated: "2026-12-03T13:45:48.402701088Z"
