@@ -1800,6 +1800,16 @@ entries:
     version: 0.1.0
   edgecdnx-ui:
   - apiVersion: v2
+    appVersion: v1.6.1
+    created: "2026-12-03T14:40:55.875068128Z"
+    description: A Helm chart for Kubernetes
+    digest: 66101975d915eee917dd87635555ea2b1f15f6cb93d8d3d7235ff0f808cb469b
+    name: edgecdnx-ui
+    type: application
+    urls:
+    - https://github.com/EdgeCDN-X/helm-charts/releases/download/edgecdnx-ui-2.2.3/edgecdnx-ui-2.2.3.tgz
+    version: 2.2.3
+  - apiVersion: v2
     appVersion: v1.6.0
     created: "2026-11-26T12:51:33.119583552Z"
     description: A Helm chart for Kubernetes
@@ -2990,4 +3000,4 @@ entries:
     urls:
     - https://github.com/EdgeCDN-X/helm-charts/releases/download/tls-cert-thrower-0.1.0/tls-cert-thrower-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-03T13:45:48.402701088Z"
+generated: "2026-12-03T14:40:55.875462853Z"
