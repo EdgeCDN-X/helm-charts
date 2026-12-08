@@ -55,6 +55,34 @@ entries:
         - kind: added
           description: Add optional replica count and PodDisruptionBudget for the cluster-proportional-autoscaler
     apiVersion: v2
+    appVersion: 1.14.2-edgecdnx-v2.3.1
+    created: "2026-12-08T15:37:07.00562526Z"
+    description: CoreDNS is a DNS server that chains plugins and provides Kubernetes
+      DNS Services
+    digest: dfca8ebb61ba1c3e3d3117ac179d38b74fcd1c5046fa6e9e9211c735853eb027
+    home: https://coredns.io
+    icon: https://coredns.io/images/CoreDNS_Colour_Horizontal.png
+    keywords:
+    - coredns
+    - dns
+    - kubedns
+    maintainers:
+    - name: mrueg
+    - name: haad
+    - name: hagaibarel
+    - name: shubham-cmyk
+    name: coredns
+    sources:
+    - https://github.com/coredns/coredns
+    type: application
+    urls:
+    - https://github.com/EdgeCDN-X/helm-charts/releases/download/coredns-1.49.0-edgecdnx-v1.0.0/coredns-1.49.0-edgecdnx-v1.0.0.tgz
+    version: 1.49.0-edgecdnx-v1.0.0
+  - annotations:
+      artifacthub.io/changes: |
+        - kind: added
+          description: Add optional replica count and PodDisruptionBudget for the cluster-proportional-autoscaler
+    apiVersion: v2
     appVersion: 1.14.7
     created: "2026-10-15T20:03:27.018946913Z"
     description: CoreDNS is a DNS server that chains plugins and provides Kubernetes
@@ -3100,4 +3128,4 @@ entries:
     urls:
     - https://github.com/EdgeCDN-X/helm-charts/releases/download/tls-cert-thrower-0.1.0/tls-cert-thrower-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-07T13:44:08.518104154Z"
+generated: "2026-12-08T15:37:07.005971663Z"
