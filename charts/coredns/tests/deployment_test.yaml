@@ -5,6 +5,38 @@ templates:
   - templates/deployment.yaml
 
 tests:
+  - it: should declare UDP and TCP container ports for DNS when use_tcp is enabled
+    set:
+      servers:
+        - zones:
+            - zone: .
+              scheme: dns://
+              port: 53
+              use_tcp: true
+            - zone: .
+              scheme: grpc://
+              port: 1053
+    template: templates/deployment.yaml
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].ports
+          content:
+            name: udp-53
+            containerPort: 53
+            protocol: UDP
+      - contains:
+          path: spec.template.spec.containers[0].ports
+          content:
+            name: tcp-53
+            containerPort: 53
+            protocol: TCP
+      - contains:
+          path: spec.template.spec.containers[0].ports
+          content:
+            name: tcp-1053
+            containerPort: 1053
+            protocol: TCP
+
   - it: should render a deployment with the correct image
     set:
       deployment:

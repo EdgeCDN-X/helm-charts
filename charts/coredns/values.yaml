@@ -3,7 +3,7 @@
 # Declare variables to be passed into your templates.
 
 image:
-  repository: coredns/coredns
+  repository: fr6nco/coredns
   # Overrides the image tag whose default is the chart appVersion.
   tag: ""
   pullPolicy: IfNotPresent
@@ -164,8 +164,7 @@ servers:
 #     scheme: tls://       # optional, defaults to "" (which equals "dns://" in CoreDNS)
 #   - zone: foo.bar.
 #     scheme: dns://
-#     use_tcp: true        # set this parameter to optionally expose the port on tcp as well as udp for the DNS protocol
-#                          # Note that this will not work if you are also exposing tls or grpc on the same server
+#     use_tcp: true        # expose the DNS port on TCP as well as UDP; do not add a separate tcp:// zone
 #   port: 12345            # optional, defaults to "" (which equals 53 in CoreDNS)
 #   plugins:               # the plugins to use for this server block
 #   - name: kubernetes     # name of plugin, if used multiple times ensure that the plugin supports it!

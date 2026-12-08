@@ -38,6 +38,51 @@ release:
   namespace: test-ns
 
 tests:
+  - it: should expose DNS over UDP and TCP when use_tcp is enabled
+    set:
+      servers:
+        - zones:
+            - zone: .
+              scheme: dns://
+              port: 53
+              use_tcp: true
+            - zone: .
+              scheme: grpc://
+              port: 1053
+    asserts:
+      - contains:
+          path: spec.ports
+          content:
+            name: udp-53
+            port: 53
+            protocol: UDP
+      - contains:
+          path: spec.ports
+          content:
+            name: tcp-53
+            port: 53
+            protocol: TCP
+      - contains:
+          path: spec.ports
+          content:
+            name: tcp-1053
+            port: 1053
+            protocol: TCP
+
+  - it: should expose only UDP for DNS when use_tcp is disabled
+    set:
+      servers:
+        - zones:
+            - zone: .
+              port: 53
+    asserts:
+      - equal:
+          path: spec.ports
+          value:
+            - name: udp-53
+              port: 53
+              protocol: UDP
+
   - it: should render a valid Service with custom values
     asserts:
       - isKind:

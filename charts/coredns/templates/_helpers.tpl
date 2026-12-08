@@ -102,10 +102,9 @@ Generate the list of port automatically from the server definitions
     {{- end -}}
     {{- $innerdict := index $ports $port -}}
     {{- if has (default "" .scheme) (list "dns://" "") -}}
+        {{- $innerdict := set $innerdict "isudp" true -}}
         {{- if eq (default false .use_tcp) true }}
             {{- $innerdict := set $innerdict "istcp" true -}}
-        {{- else }}
-            {{- $innerdict := set $innerdict "isudp" true -}}
         {{- end }}
     {{- end -}}
     {{- if has (default "" .scheme) (list "tls://" "grpc://" "https://") -}}
@@ -151,10 +150,9 @@ Generate the list of ports automatically from the server definition
 
     {{- $innerdict := index $ports $port -}}
     {{- if has (default "" .scheme) (list "dns://" "") -}}
+        {{- $innerdict := set $innerdict "isudp" true -}}
         {{- if eq (default false .use_tcp) true }}
             {{- $innerdict := set $innerdict "istcp" true -}}
-        {{- else }}
-            {{- $innerdict := set $innerdict "isudp" true -}}
         {{- end }}
     {{- end -}}
     {{- if has (default "" .scheme) (list "tls://" "grpc://" "https://") -}}
