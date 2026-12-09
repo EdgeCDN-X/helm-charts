@@ -1,0 +1,9 @@
+dependencies:
+- name: etcd
+  repository: https://charts.bitnami.com/bitnami
+  version: 12.0.18
+- name: apisix-ingress-controller
+  repository: https://apache.github.io/apisix-helm-chart
+  version: 1.5.0
+digest: sha256:66153c0f3edeb356dbfb03fc756685bef142ff8b98a309020053f87c053dd49b
+generated: "2026-11-19T16:17:30.365966+08:00"

@@ -1,0 +1,81 @@
+suite: HTTP3 exposure
+templates:
+  - templates/configmap.yaml
+  - templates/service-gateway.yaml
+  - templates/deployment.yaml
+set:
+  etcd.enabled: false
+tests:
+  - it: exposes the HTTPS listener over UDP when HTTP3 is enabled
+    template: templates/service-gateway.yaml
+    set:
+      apisix.ssl.enabled: true
+      apisix.ssl.enableHTTP3: true
+      apisix.ssl.containerPort: 10443
+      service.tls.servicePort: 8443
+    asserts:
+      - contains:
+          path: spec.ports
+          content:
+            name: apisix-gateway-http3
+            port: 8443
+            targetPort: 10443
+            protocol: UDP
+  - it: does not expose UDP when HTTPS is disabled
+    template: templates/service-gateway.yaml
+    set:
+      apisix.ssl.enabled: false
+      apisix.ssl.enableHTTP3: true
+    asserts:
+      - notContains:
+          path: spec.ports
+          content:
+            name: apisix-gateway-http3
+          any: true
+  - it: does not expose UDP when HTTP3 is disabled
+    template: templates/service-gateway.yaml
+    set:
+      apisix.ssl.enabled: true
+      apisix.ssl.enableHTTP3: false
+    asserts:
+      - notContains:
+          path: spec.ports
+          content:
+            name: apisix-gateway-http3
+          any: true
+  - it: exposes UDP for additional HTTP3 listeners only
+    template: templates/service-gateway.yaml
+    set:
+      apisix.ssl.enabled: true
+      apisix.ssl.additionalContainerPorts:
+        - port: 9445
+          enable_http3: true
+        - port: 9446
+    asserts:
+      - contains:
+          path: spec.ports
+          content:
+            name: apisix-gateway-h3-9445
+            port: 9445
+            targetPort: 9445
+            protocol: UDP
+      - notContains:
+          path: spec.ports
+          content:
+            name: apisix-gateway-h3-9446
+          any: true
+  - it: declares the HTTP3 container and host ports
+    template: templates/deployment.yaml
+    set:
+      useDaemonSet: true
+      apisix.ssl.enabled: true
+      apisix.ssl.enableHTTP3: true
+      apisix.ssl.hostPort: 443
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].ports
+          content:
+            name: http3
+            containerPort: 9443
+            protocol: UDP
+            hostPort: 443
