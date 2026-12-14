@@ -264,6 +264,16 @@ entries:
     version: 0.1.0
   edgecdnx-api:
   - apiVersion: v2
+    appVersion: v1.11.0
+    created: "2026-12-14T09:18:41.412610735Z"
+    description: A Helm chart for Kubernetes
+    digest: dcb87739cb41f1ebee26847fc4aeb7d28a657e6fe9795576c2c5a6790a9cfdb6
+    name: edgecdnx-api
+    type: application
+    urls:
+    - https://github.com/EdgeCDN-X/helm-charts/releases/download/edgecdnx-api-1.2.6/edgecdnx-api-1.2.6.tgz
+    version: 1.2.6
+  - apiVersion: v2
     appVersion: v1.10.0
     created: "2026-12-07T13:44:08.226522362Z"
     description: A Helm chart for Kubernetes
@@ -810,6 +820,16 @@ entries:
     - https://github.com/EdgeCDN-X/helm-charts/releases/download/edgecdnx-cert-manager-webhook-0.1.0/edgecdnx-cert-manager-webhook-0.1.0.tgz
     version: 0.1.0
   edgecdnx-controller:
+  - apiVersion: v2
+    appVersion: v1.9.0
+    created: "2026-12-14T09:18:41.678831381Z"
+    description: A Helm chart for Kubernetes
+    digest: 06217eb49b2e18b7e92fe6a6903fb3b0b3bb121a8b27334750e4a8f39ada2b5f
+    name: edgecdnx-controller
+    type: application
+    urls:
+    - https://github.com/EdgeCDN-X/helm-charts/releases/download/edgecdnx-controller-1.7.1/edgecdnx-controller-1.7.1.tgz
+    version: 1.7.1
   - apiVersion: v2
     appVersion: v1.8.0
     created: "2026-12-14T08:56:27.640929625Z"
@@ -1961,6 +1981,16 @@ entries:
     - https://github.com/EdgeCDN-X/helm-charts/releases/download/edgecdnx-controller-0.1.0/edgecdnx-controller-0.1.0.tgz
     version: 0.1.0
   edgecdnx-ui:
+  - apiVersion: v2
+    appVersion: v1.10.0
+    created: "2026-12-14T09:18:41.954711252Z"
+    description: A Helm chart for Kubernetes
+    digest: a539501614880d633c117eff13c6d976c6e7838fc596fdc765d8cc6d4de8a645
+    name: edgecdnx-ui
+    type: application
+    urls:
+    - https://github.com/EdgeCDN-X/helm-charts/releases/download/edgecdnx-ui-2.2.9/edgecdnx-ui-2.2.9.tgz
+    version: 2.2.9
   - apiVersion: v2
     appVersion: v1.9.1
     created: "2026-12-10T15:15:19.735430736Z"
@@ -3212,4 +3242,4 @@ entries:
     urls:
     - https://github.com/EdgeCDN-X/helm-charts/releases/download/tls-cert-thrower-0.1.0/tls-cert-thrower-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-14T08:56:27.64162378Z"
+generated: "2026-12-14T09:18:41.955819345Z"
