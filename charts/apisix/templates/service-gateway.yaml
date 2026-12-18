@@ -78,6 +78,9 @@ spec:
     targetPort: {{ .Values.apisix.ssl.containerPort }}
     protocol: UDP
   {{- end }}
+  {{- if (and (eq .Values.service.type "NodePort") (not (empty .Values.service.tls.nodePort))) }}
+    nodePort: {{ .Values.service.tls.nodePort }}
+  {{- end }}
   {{- end }}
   {{- range .Values.apisix.ssl.additionalContainerPorts }}
   - name: apisix-gateway-tls-{{ .port | toString }}
